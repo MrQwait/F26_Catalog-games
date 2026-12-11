@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Крестики-нолики — Каталог игр</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script defer src="shared.js?v=5"></script>
+  <script defer src="tic-tac-toe.js?v=5"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html"><span class="brand-mark">◈</span><span>Каталог игр</span></a>
+      <nav class="main-nav"><a class="nav-link active" href="tic-tac-toe.html">Крестики-нолики</a><a class="nav-link" href="profile.html">Профиль</a></nav>
+    </div>
+  </header>
+  <main class="container page-main">
+    <div class="back-link"><a href="index.html">← Вернуться к играм</a></div>
+    <section class="simple-game-header"><div><p class="eyebrow">Быстрая партия · против ИИ</p><h1>Крестики-нолики</h1><p class="hero-text">Вы играете за X. Победите случайный ИИ и сохраните результат в профиль.</p></div><div class="game-tip">Вы: <b>×</b> &nbsp; ИИ: <b>○</b></div></section>
+    <section class="panel tic-page-panel">
+      <div id="board" class="board"></div>
+      <p id="game-status" class="game-status">Ваш ход — вы играете за X</p>
+      <div class="tic-page-actions"><button id="restart-game-button" class="button button-secondary" hidden>Сыграть ещё раз</button></div>
+    </section>
+  </main>
+  <div id="loading-indicator" class="loading-indicator" hidden><span class="spinner"></span>Сохранение…</div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

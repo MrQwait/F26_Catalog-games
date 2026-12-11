@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль — Каталог игр</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script defer src="shared.js?v=5"></script>
+  <script defer src="profile.js?v=5"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html"><span class="brand-mark">◈</span><span>Каталог игр</span></a>
+      <nav class="main-nav">
+        <a class="nav-link" href="index.html">Игры</a>
+        <a class="nav-link active" href="profile.html">Профиль</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="profile-cover">
+      <div class="profile-avatar" id="profile-avatar">?</div>
+      <div><p class="eyebrow">Личный профиль</p><h1 id="profile-nickname">Загрузка…</h1><p id="profile-created" class="muted"></p></div>
+      <div class="profile-actions">
+        <button id="edit-nickname-button" class="button button-secondary">Изменить никнейм</button>
+        <button id="delete-account-button" class="button button-danger">Удалить аккаунт</button>
+        <button id="profile-logout-button" class="button button-light">Выйти из профиля</button>
+      </div>
+    </section>
+
+    <section class="stats-grid profile-stats">
+      <div class="stat"><span class="stat-icon">🎮</span><strong id="total-games">0</strong><span>Всего игр</span></div>
+      <div class="stat"><span class="stat-icon">🏆</span><strong id="wins">0</strong><span>Побед</span></div>
+      <div class="stat"><span class="stat-icon">📉</span><strong id="losses">0</strong><span>Поражений</span></div>
+    </section>
+
+    <section class="panel game-stats-panel">
+      <div class="section-title-row"><div><p class="eyebrow">Раздельная статистика</p><h2>Статистика по играм</h2></div><a class="button button-primary" href="index.html">Перейти к играм</a></div>
+      <div id="game-stats-list" class="game-stats-list"></div>
+    </section>
+
+    <section class="panel achievements-panel">
+      <div class="section-title-row"><div><p class="eyebrow">Награды</p><h2>Достижения</h2></div><strong id="achievements-progress" class="achievement-progress">0 / 0</strong></div>
+      <div id="achievements-list" class="achievements-list"></div>
+    </section>
+
+    <section class="panel history-section">
+      <div class="section-title-row"><div><p class="eyebrow">Результаты</p><h2>История матчей</h2></div></div>
+      <div class="table-wrapper">
+        <table><thead><tr><th>Дата</th><th>Игра</th><th>Результат</th><th>Ходов</th><th></th></tr></thead><tbody id="history-body"></tbody></table>
+        <p id="empty-history" class="empty-state">Матчей пока нет.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="edit-modal" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+      <button class="modal-close" data-close="edit-modal" aria-label="Закрыть">×</button>
+      <p class="eyebrow">Профиль</p><h2 id="edit-title">Изменить никнейм</h2>
+      <form id="edit-nickname-form"><label for="edit-nickname">Новый никнейм</label><input id="edit-nickname" maxlength="50" required>
+        <div class="modal-actions"><button type="button" class="button button-secondary" data-close="edit-modal">Отмена</button><button type="submit" class="button button-primary">Сохранить</button></div>
+      </form>
+    </section>
+  </div>
+  <div id="loading-indicator" class="loading-indicator" hidden><span class="spinner"></span>Загрузка…</div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

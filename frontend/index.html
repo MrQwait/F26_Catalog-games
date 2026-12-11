@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог игр</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script defer src="shared.js?v=5"></script>
+  <script defer src="catalog.js?v=5"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html"><span class="brand-mark">◈</span><span>Каталог игр</span></a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link active" href="index.html">Игры</a>
+        <a class="nav-link" href="profile.html">Профиль</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section id="welcome-section" class="welcome-card" hidden>
+      <div class="welcome-icon">👋</div>
+      <p class="eyebrow">Личный игровой каталог</p>
+      <h1 id="auth-title">Войдите в профиль</h1>
+      <p id="auth-subtitle">Сохраняйте результаты игр и статистику в своём аккаунте.</p>
+      <div class="auth-tabs"><button id="login-tab" class="auth-tab active" type="button">Войти</button><button id="register-tab" class="auth-tab" type="button">Создать аккаунт</button></div>
+      <form id="login-form" class="auth-form">
+        <label for="login-nickname">Псевдоним</label><input id="login-nickname" maxlength="50" required placeholder="Например, Alex">
+        <label for="login-password">Пароль</label><input id="login-password" type="password" maxlength="128" required placeholder="Введите пароль">
+        <button class="button button-primary auth-submit" type="submit">Войти</button>
+      </form>
+      <form id="register-form" class="auth-form" hidden>
+        <label for="new-nickname">Псевдоним</label><input id="new-nickname" maxlength="50" required placeholder="Например, Alex">
+        <label for="new-password">Пароль <small>(минимум 6 символов)</small></label><input id="new-password" type="password" minlength="6" maxlength="128" required>
+        <label for="repeat-password">Повторите пароль</label><input id="repeat-password" type="password" minlength="6" maxlength="128" required>
+        <button class="button button-primary auth-submit" type="submit">Создать аккаунт</button>
+      </form>
+    </section>
+
+    <div id="catalog-content" hidden>
+      <section class="hero-block">
+        <div>
+          <p class="eyebrow">Добро пожаловать</p>
+          <h1>Во что сыграем сегодня?</h1>
+          <p class="hero-text">Выбирайте игру, соревнуйтесь и собирайте свою историю побед.</p>
+        </div>
+        <a class="profile-chip" href="profile.html">
+          <span class="avatar" id="header-avatar">?</span>
+          <span><small>Игрок</small><strong id="header-nickname">Загрузка…</strong></span>
+          <span>→</span>
+        </a>
+      </section>
+
+      <section>
+        <div class="section-title-row">
+          <div><p class="eyebrow">Коллекция</p><h2>Игры</h2></div>
+          <span class="section-count">2 игры</span>
+        </div>
+        <div class="game-catalog">
+          <article class="game-card game-card-tic">
+            <div class="game-art tic-art"><span>×</span><span>○</span><span>×</span><span>○</span></div>
+            <div class="game-card-body">
+              <span class="game-tag">Быстрая партия · против ИИ</span>
+              <h3>Крестики-нолики</h3>
+              <p>Классическая игра против простого ИИ. Займите линию из трёх символов.</p>
+              <a class="button button-primary" href="tic-tac-toe.html?autostart=1">Открыть игру</a>
+            </div>
+          </article>
+          <article class="game-card game-card-terra">
+            <div class="game-art terra-art"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="game-card-body">
+              <span class="game-tag">Стратегия · против ИИ</span>
+              <h3>Terra Dice</h3>
+              <p>Бросайте два кубика и заполняйте поле прямоугольными территориями.</p>
+              <a class="button button-primary" href="terra-dice.html">Открыть игру</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="loading-indicator" class="loading-indicator" hidden><span class="spinner"></span>Загрузка…</div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

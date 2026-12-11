@@ -1,0 +1,28 @@
+# Локальное окружение Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Локальная база и резервные копии
+database.db
+*.db
+*.sqlite
+*.sqlite3
+backup_*.db
+restored_database.db
+
+# Секреты и локальные настройки
+.env
+.env.*
+!.env.example
+
+# Отчёты, презентации и материалы для сдачи
+report/
+
+# Системные и IDE-файлы
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

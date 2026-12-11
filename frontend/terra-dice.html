@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terra Dice — Каталог игр</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script defer src="shared.js?v=5"></script>
+  <script defer src="terra-dice.js?v=5"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html"><span class="brand-mark">◈</span><span>Каталог игр</span></a>
+      <nav class="main-nav"><a class="nav-link active" href="terra-dice.html">Terra Dice</a><a class="nav-link" href="profile.html">Профиль</a></nav>
+    </div>
+  </header>
+  <main class="container page-main terra-page">
+    <div class="back-link"><a href="index.html">← Вернуться к играм</a></div>
+    <section class="terra-heading"><div><p class="eyebrow">Стратегия · против ИИ</p><h1>Terra Dice</h1><p class="hero-text">Захватывайте территорию прямоугольными блоками. Побеждает тот, кто займёт больше клеток.</p></div><div class="terra-legend"><span><i class="legend-p1"></i> Вы</span><span><i class="legend-p2"></i> ИИ</span></div></section>
+    <section id="setup-screen" class="panel setup-panel">
+      <div class="section-title-row"><div><p class="eyebrow">Настройка партии</p><h2>Размер поля</h2></div><span class="setup-note">Вы против ИИ</span></div>
+      <div class="setup-fields terra-size-fields"><label>Ширина поля<input id="map-width" type="number" min="4" max="18" value="8"></label><label>Высота поля<input id="map-height" type="number" min="4" max="18" value="8"></label></div>
+      <button id="start-terra-button" class="button button-primary">Создать поле</button>
+      <details class="rules"><summary>Как играть?</summary><p>Первый блок должен накрыть стартовый угол игрока. Дальше прямоугольник должен примыкать к своей территории стороной. Бросьте два кубика, выберите ориентацию блока и кликните по подходящей позиции. Если ходов нет, нажмите «Пропустить ход».</p></details>
+    </section>
+    <section id="game-screen" class="terra-game" hidden>
+      <div class="terra-toolbar panel"><div><span class="eyebrow">Ваш ход</span><strong id="turn-player">Вы</strong></div><div class="dice-result"><span>Бросок</span><b id="dice-values">—</b></div><button id="roll-button" class="button button-primary">Бросить кубики</button><button id="rotate-button" class="button button-secondary" disabled>Повернуть <kbd>R</kbd></button><button id="skip-button" class="button button-secondary" disabled>Пропустить ход</button><button id="new-terra-button" class="button button-ghost">Новая игра</button></div>
+      <div class="terra-layout"><div class="panel board-panel"><div id="terra-board" class="terra-board"></div><p id="terra-message" class="terra-message">Бросьте кубики, чтобы получить размер блока.</p></div><aside class="terra-sidebar"><div class="panel score-panel"><h3>Счёт</h3><div class="score-row"><span><i class="legend-p1"></i> Вы</span><strong id="score-p1">0</strong></div><div class="score-row"><span><i class="legend-p2"></i> ИИ</span><strong id="score-p2">0</strong></div><h3 class="skip-title">Пропуски подряд</h3><div class="score-row"><span>Вы</span><strong id="skips-p1">0 / 3</strong></div><div class="score-row"><span>ИИ</span><strong id="skips-p2">0 / 3</strong></div></div><div class="panel turn-help"><h3>Как играть</h3><ol><li>Бросьте два кубика.</li><li>Наведите курсор на поле.</li><li>Проверьте предпросмотр блока.</li><li>Кликните для размещения.</li><li>Три пропуска подряд — поражение.</li></ol></div></aside></div>
+    </section>
+    <section id="terra-result" class="panel terra-result" hidden><p class="eyebrow">Партия завершена</p><h2 id="terra-result-title"></h2><p id="terra-result-text"></p><button id="result-new-button" class="button button-primary">Новая игра</button></section>
+  </main>
+  <div id="loading-indicator" class="loading-indicator" hidden><span class="spinner"></span>Сохранение…</div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
